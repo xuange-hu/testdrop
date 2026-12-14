@@ -1,6 +1,6 @@
 # testdrop
 
-****AI 生成的 PR 把测试删了、把用例 skip 了，diff 看起来却很干净？testdrop 只读 unified diff，把被删的测试和新增的跳过逐条点名。**** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
+**AI 生成的 PR 把测试删了、把用例 skip 了，diff 看起来却很干净？testdrop 只读 unified diff，把被删的测试和新增的跳过逐条点名。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
 
