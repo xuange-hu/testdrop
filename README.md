@@ -6,20 +6,28 @@
 
 ```bash
 cd testdrop
-python -m pip install -e .
+python -m pip install "testdrop @ git+https://github.com/xuange-hu/testdrop@v1"
 python -m testdrop --diff config/pr.diff
 python -m testdrop --diff config/pr.diff --format json
 python -m testdrop --diff config/pr.diff --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 testdrop report
   scanned   : 12
-  findings  : 3
-  [critical  ] TD001 pr.diff:3 test file deleted
+  findings  : 5
+  [critical] TD001 pr.diff:2 test file deleted
              evidence: --- a/tests/test_auth.py
+  [high    ] TD002 pr.diff:4 test assertion removed
+             evidence: -    assert token == expected
+  [high    ] TD002 pr.diff:5 test assertion removed
+             evidence: -    assert user.is_active
+  [high    ] TD003 pr.diff:10 test skip introduced
+             evidence: +@pytest.mark.skip(reason='flaky')
+  [medium  ] TD004 pr.diff:8 test file renamed away
+             evidence: a/tests/test_pay.py -> a/legacy/pay_checks.py
 ```
 
 ## 规则表
